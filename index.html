@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#070d18">
+  <meta name="description" content="An interactive introduction to the invisible universe of radio waves, signals and radio astronomy.">
+  <title>The Invisible Universe — A gift for Krzyś</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="The Invisible Universe home"><span class="signal-mark">∿</span> THE INVISIBLE UNIVERSE</a>
+    <nav aria-label="Main navigation">
+      <a href="#first-contact">FIRST CONTACT</a><a href="#see-invisible">THE SCIENCE</a><a href="#missions">MISSIONS</a>
+    </nav>
+    <span class="top-index">FIELD NOTES / 001</span>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> A PERSONAL EXPLORATION LOG</p>
+        <h1>THE<br><em>INVISIBLE</em><br>UNIVERSE<span class="period">.</span></h1>
+        <p class="hero-subtitle">Krzyś, you can see the stars.<br><strong>But did you know you can also listen to the universe?</strong></p>
+        <p class="hero-description">A whole world is passing through the space around you — carried by waves, hidden in frequencies, waiting to be discovered.</p>
+        <a class="button button-primary" href="#first-contact">START EXPLORING <span>↘</span></a>
+        <div class="hero-footnote"><span>01 — 05</span><span>AN INTRODUCTION TO RADIO</span></div>
+      </div>
+      <div class="hero-art" aria-label="Animated radio wave field visualization">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="hero-core"><span>RF</span><small>01.420 GHz</small></div>
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="art-label label-top">ELECTROMAGNETIC FIELD <b>ACTIVE</b></div>
+        <div class="art-label label-bottom"><span>λ</span> 21 CM <i>·</i> HYDROGEN LINE</div>
+        <div class="crosshair crosshair-one"></div><div class="crosshair crosshair-two"></div>
+      </div>
+      <div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div>
+    </section>
+
+    <section class="intro-strip">
+      <div><span class="strip-number">01 / THE IDEA</span><p>Your receiver is a tiny window into an enormous invisible world.</p></div>
+      <div><span class="strip-number">02 / THE METHOD</span><p>Observe. Tune. Decode. Ask better questions.</p></div>
+      <div><span class="strip-number">03 / THE MISSION</span><p>Find the signals hiding in plain sight.</p></div>
+    </section>
+
+    <section id="first-contact" class="content-section section-shell">
+      <div class="section-heading"><span class="section-kicker">CHAPTER 01 <i>—</i> FIRST CONTACT</span><span class="section-aside">YOUR FIRST RECEIVER</span></div>
+      <div class="split-heading"><h2>Every great discovery<br>starts with a <em>connection.</em></h2><p>Meet your new instrument: the RTL-SDR Blog V4. It turns your computer into a wideband radio receiver — a way to explore signals that usually pass unnoticed.</p></div>
+      <div class="setup-grid">
+        <article class="setup-step"><span class="step-no">01</span><div class="step-icon">▣</div><h3>Plug in the receiver</h3><p>Connect the RTL-SDR V4 to a USB port. It is the bridge between the antenna and your computer.</p></article>
+        <article class="setup-step"><span class="step-no">02</span><div class="step-icon">⌁</div><h3>Attach the antenna</h3><p>Connect the antenna to the receiver. Give it a clear position, away from sources of electrical noise.</p></article>
+        <article class="setup-step"><span class="step-no">03</span><div class="step-icon">⌘</div><h3>Install the software</h3><p>Follow the V4 quick-start guide, install the required driver, then launch SDR++.</p></article>
+        <article class="setup-step"><span class="step-no">04</span><div class="step-icon">◉</div><h3>Find your first signal</h3><p>Choose a frequency, start the receiver and watch the spectrum. A peak is a signal worth investigating.</p></article>
+      </div>
+      <div class="resource-row"><span>START HERE</span><a href="https://www.rtl-sdr.com/rtl-sdr-quick-start-guide/" target="_blank" rel="noopener">RTL-SDR QUICK START ↗</a><a href="https://www.rtl-sdr.com/v4/" target="_blank" rel="noopener">V4 GUIDE ↗</a><a href="https://www.sdrpp.org/" target="_blank" rel="noopener">SDR++ ↗</a></div>
+    </section>
+
+    <section id="see-invisible" class="content-section science-section">
+      <div class="section-shell">
+        <div class="section-heading"><span class="section-kicker">CHAPTER 02 <i>—</i> SEE THE INVISIBLE</span><span class="section-aside">INTERACTIVE PHYSICS LAB</span></div>
+        <div class="split-heading"><h2>Signals have a shape.<br>Let's <em>see it.</em></h2><p>Radio is not magic. It is physics — and once you can see how a wave behaves, the invisible starts to make sense.</p></div>
+
+        <article class="lab-card wave-lab">
+          <div class="lab-topline"><span>LAB 01 / WAVE GENERATOR</span><span class="sim-tag">LIVE SIMULATION</span></div>
+          <div class="lab-title-row"><div><h3>Meet the wave</h3><p>Change the frequency and amplitude. Watch the waveform respond.</p></div><div class="lab-readout"><span>WAVELENGTH</span><strong id="wavelength-value">300 m</strong></div></div>
+          <canvas id="wave-canvas" class="wave-canvas" aria-label="Interactive electromagnetic wave plot"></canvas>
+          <div class="control-grid">
+            <label class="control"><span>FREQUENCY <b id="freq-value">1.0 MHz</b></span><input id="frequency" type="range" min="0.5" max="10" step="0.1" value="1"></label>
+            <label class="control"><span>AMPLITUDE <b id="amp-value">60%</b></span><input id="amplitude" type="range" min="10" max="100" step="1" value="60"></label>
+          </div>
+          <p class="lab-note">For electromagnetic waves in a vacuum: speed = frequency × wavelength. The drawing is illustrative, not to scale.</p>
+        </article>
+
+        <article class="lab-card spectrum-lab">
+          <div class="lab-topline"><span>LAB 02 / SPECTRUM ANALYSER</span><span class="sim-tag">SIMULATED DATA · NOT A REAL RECEIVER</span></div>
+          <div class="lab-title-row"><div><h3>A landscape of signals</h3><p>A software-defined radio turns frequencies into a visual landscape.</p></div><div class="lab-readout"><span>SPAN</span><strong id="span-value">88–108 MHz</strong></div></div>
+          <div class="spectrum-wrap"><canvas id="spectrum-canvas" aria-label="Simulated radio frequency spectrum and waterfall"></canvas><div class="spectrum-axis"><span id="axis-left">88 MHz</span><span>FREQUENCY →</span><span id="axis-right">108 MHz</span></div></div>
+          <div class="control-grid spectrum-controls">
+            <label class="control"><span>FREQUENCY RANGE <b id="range-value">FM BROADCAST</b></span><input id="spectrum-range" type="range" min="0" max="2" step="1" value="0"></label>
+            <div class="legend"><span><i class="legend-signal"></i> SIGNAL</span><span><i class="legend-noise"></i> NOISE FLOOR</span><span><i class="legend-water"></i> WATERFALL</span></div>
+          </div>
+          <p class="lab-note">The peaks and waterfall are generated for learning purposes. Real-world spectrum depends on your antenna, location and receiver settings.</p>
+        </article>
+
+        <div class="concept-grid">
+          <article class="concept-card"><span class="concept-index">A / FREQUENCY</span><h3>How often?</h3><p>The number of wave cycles passing a point each second. Measured in hertz (Hz). Higher frequency means more cycles per second.</p><div class="mini-wave high"></div></article>
+          <article class="concept-card"><span class="concept-index">B / AMPLITUDE</span><h3>How strong?</h3><p>The height of a wave from its resting level. In a receiver, signal strength is often shown as power relative to a reference level.</p><div class="mini-wave tall"></div></article>
+          <article class="concept-card"><span class="concept-index">C / MODULATION</span><h3>How information travels</h3><p>Information can be encoded by changing a carrier wave's amplitude, frequency or phase — the foundation of radio communication.</p><div class="modulation-visual">AM <span>→</span> FM <span>→</span> DIGITAL</div></article>
+        </div>
+
+        <article class="lab-card compare-lab">
+          <div class="lab-topline"><span>LAB 03 / TWO KINDS OF WAVES</span><span class="sim-tag">CONCEPT MODEL</span></div>
+          <div class="lab-title-row"><div><h3>Sound vs. radio</h3><p>Both behave like waves — but they are fundamentally different.</p></div></div>
+          <div class="comparison">
+            <div class="compare-item"><div class="compare-label"><span>SOUND WAVE</span><small>MECHANICAL</small></div><svg viewBox="0 0 520 100" role="img" aria-label="Sound wave represented as compressions and rarefactions"><path class="sound-line" d="M0 50 Q12 8 24 50 T48 50 T72 50 T96 50 T120 50 T144 50 T168 50 T192 50 T216 50 T240 50 T264 50 T288 50 T312 50 T336 50 T360 50 T384 50 T408 50 T432 50 T456 50 T480 50 T504 50"/></svg><p>Needs a medium — air, water or a solid — to travel.</p></div>
+            <div class="compare-item"><div class="compare-label"><span>RADIO WAVE</span><small>ELECTROMAGNETIC</small></div><svg viewBox="0 0 520 100" role="img" aria-label="Electromagnetic wave represented as an oscillating curve"><path class="radio-line" d="M0 50 C20 0 40 0 60 50 S100 100 120 50 S160 0 180 50 S220 100 240 50 S280 0 300 50 S340 100 360 50 S400 0 420 50 S460 100 480 50 S500 0 520 50"/></svg><p>Can travel through a vacuum — no air or material required.</p></div>
+          </div>
+          <div class="fact-band"><strong>THE KEY DIFFERENCE</strong><span>Sound is vibration in matter. Radio is an oscillation of electric and magnetic fields.</span></div>
+        </article>
+
+        <article class="hydrogen-card">
+          <div class="hydrogen-copy"><div class="lab-topline"><span>LAB 04 / A COSMIC FINGERPRINT</span><span class="gold-tag">21 CM LINE</span></div><p class="eyebrow gold">THE HYDROGEN LINE</p><h3>A whisper from<br><em>the Milky Way.</em></h3><p>Neutral hydrogen atoms can emit radio waves at a very specific frequency: about 1420.4058 MHz. The wavelength is close to 21 centimetres.</p><p>Because hydrogen is abundant between the stars, this spectral line lets radio astronomers trace the structure and motion of our galaxy — even through clouds of cosmic dust.</p><div class="hydrogen-stats"><div><span>FREQUENCY</span><strong>1420.4058 <small>MHz</small></strong></div><div><span>WAVELENGTH</span><strong>21 <small>cm</small></strong></div></div></div>
+          <div class="hydrogen-visual"><div class="hydrogen-ring ring-1"></div><div class="hydrogen-ring ring-2"></div><div class="hydrogen-ring ring-3"></div><div class="hydrogen-center"><span>H I</span><small>1420 MHz</small></div><div class="hydrogen-beam"></div><div class="hydrogen-caption">NEUTRAL HYDROGEN / 21 CM</div><div class="hydrogen-spectrum"><span>1419</span><div class="hydrogen-spectrum-line"></div><span>1421 MHz</span></div></div>
+          <p class="hydrogen-caveat"><strong>Equipment note:</strong> The standard RTL-SDR Blog V4 alone is not enough for a practical hydrogen-line observation. You need a suitable antenna/feed system, filtering and an appropriate low-noise RF chain. Treat this as a future project, not a plug-and-play first experiment.</p>
+        </article>
+
+        <article class="lab-card satellite-lab">
+          <div class="lab-topline"><span>LAB 05 / FROM ORBIT TO IMAGE</span><span class="sim-tag">SIGNAL PATH</span></div>
+          <div class="lab-title-row"><div><h3>Catch a message from orbit</h3><p>A simplified view of how a weather satellite image can reach your screen.</p></div></div>
+          <div class="satellite-flow">
+            <div class="sat-node"><div class="sat-icon">✦</div><strong>SATELLITE</strong><small>TRANSMITS</small></div><div class="flow-link"><span>RADIO SIGNAL</span><i></i></div>
+            <div class="sat-node"><div class="dish-icon">⌒</div><strong>ANTENNA</strong><small>RECEIVES</small></div><div class="flow-link"><span>RF DATA</span><i></i></div>
+            <div class="sat-node"><div class="computer-icon">▣</div><strong>SDR + PC</strong><small>DEMODULATES</small></div><div class="flow-link"><span>DECODE</span><i></i></div>
+            <div class="sat-node"><div class="image-icon">▧</div><strong>IMAGE</strong><small>RECONSTRUCTED</small></div>
+          </div>
+          <div class="satellite-bottom"><span class="pulse-dot"></span> SIGNAL PATH VISUALISED <span class="satellite-disclaimer">Illustrative workflow — satellite frequencies and formats vary.</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="missions" class="content-section section-shell">
+      <div class="section-heading"><span class="section-kicker">CHAPTER 03 <i>—</i> MISSIONS</span><span class="section-aside">YOUR FIELD EXPERIMENTS</span></div>
+      <div class="split-heading"><h2>Curiosity is your<br>best <em>equipment.</em></h2><p>Three missions. Three different ways to explore. Start with what is within reach, then follow the signal wherever it leads.</p></div>
+      <div class="missions-grid">
+        <article class="mission-card"><div class="mission-top"><span>MISSION 01</span><span class="difficulty">●○○ BEGINNER</span></div><div class="mission-graphic mission-spectrum"></div><h3>Catch a signal</h3><p class="mission-lead">Your first encounter with the radio spectrum.</p><dl><div><dt>YOU NEED</dt><dd>RTL-SDR V4, antenna, computer, SDR++</dd></div><div><dt>DISCOVER</dt><dd>Broadcast stations, signal peaks and the noise floor</dd></div><div><dt>LEARN</dt><dd>Tuning, gain, bandwidth and modulation</dd></div></dl><a href="https://www.rtl-sdr.com/rtl-sdr-quick-start-guide/" target="_blank" rel="noopener">MISSION BRIEFING ↗</a></article>
+        <article class="mission-card mission-featured"><div class="mission-top"><span>MISSION 02</span><span class="difficulty">●●○ INTERMEDIATE</span></div><div class="mission-graphic mission-hydrogen"></div><h3>Listen to space</h3><p class="mission-lead">Explore radio astronomy and the 21 cm hydrogen line.</p><dl><div><dt>YOU NEED</dt><dd>Suitable antenna, filter, low-noise RF chain and receiver</dd></div><div><dt>DISCOVER</dt><dd>Neutral hydrogen and the structure of the Milky Way</dd></div><div><dt>LEARN</dt><dd>Spectral lines, calibration and radio astronomy</dd></div></dl><a href="https://www.rtl-sdr.com/" target="_blank" rel="noopener">EXPLORE THE HARDWARE ↗</a></article>
+        <article class="mission-card"><div class="mission-top"><span>MISSION 03</span><span class="difficulty">●●● ADVANCED</span></div><div class="mission-graphic mission-satellite"></div><h3>Become a satellite hunter</h3><p class="mission-lead">Receive transmissions from weather satellites and decode images.</p><dl><div><dt>YOU NEED</dt><dd>RTL-SDR, suitable antenna, tracking and decoding software</dd></div><div><dt>DISCOVER</dt><dd>Weather satellite passes and live image data</dd></div><div><dt>LEARN</dt><dd>Doppler shift, orbital passes and digital decoding</dd></div></dl><a href="https://www.rtl-sdr.com/" target="_blank" rel="noopener">START YOUR RESEARCH ↗</a></article>
+      </div>
+    </section>
+
+    <section class="toolbox-section">
+      <div class="section-shell">
+        <div class="section-heading"><span class="section-kicker">CHAPTER 04 <i>—</i> YOUR TOOLBOX</span><span class="section-aside">FREE TOOLS / OPEN KNOWLEDGE</span></div>
+        <div class="toolbox-grid">
+          <div><p class="eyebrow">THE RIGHT TOOLS OPEN DOORS</p><h2>Build your<br><em>workbench.</em></h2></div>
+          <div class="tool-list"><a href="https://www.sdrpp.org/" target="_blank" rel="noopener"><span>01</span><div><strong>SDR++</strong><small>A cross-platform SDR application for exploring radio signals.</small></div><b>↗</b></a><a href="https://www.gnuradio.org/" target="_blank" rel="noopener"><span>02</span><div><strong>GNU Radio</strong><small>A powerful toolkit for building signal-processing workflows.</small></div><b>↗</b></a><a href="https://www.rtl-sdr.com/" target="_blank" rel="noopener"><span>03</span><div><strong>RTL-SDR Blog</strong><small>Guides, hardware notes and a community of curious listeners.</small></div><b>↗</b></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="beyond-section section-shell">
+      <div class="section-heading"><span class="section-kicker">CHAPTER 05 <i>—</i> BEYOND THE HORIZON</span><span class="section-aside">THERE IS ALWAYS MORE</span></div>
+      <h2>One signal leads<br>to <em>another.</em></h2>
+      <div class="beyond-topics"><span>RADIO ASTRONOMY</span><span>HYDROGEN LINE ANALYSIS</span><span>PYTHON SIGNAL PROCESSING</span><span>DIGITAL SIGNAL PROCESSING</span><span>WEATHER SATELLITES</span><span>ANTENNA EXPERIMENTS</span></div>
+      <div class="closing-line"><span class="closing-symbol">∿</span><p>Every signal tells a story.<br><strong>Happy exploring, Krzyś.</strong></p><span class="closing-coordinate">KEEP LOOKING<br>BEYOND THE VISIBLE</span></div>
+    </section>
+  </main>
+  <footer><span>THE INVISIBLE UNIVERSE</span><span>AN EXPERIMENT IN CURIOSITY · 2026</span><a href="#top">BACK TO THE TOP ↑</a></footer>
+</body>
+</html>
