@@ -1,37 +1,223 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070d18">
 <meta name="description" content="The Invisible Universe — a personal radio and space exploration project. Six experiments. One little receiver.">
-<title>The Invisible Universe — Mission Control</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>The Invisible Universe — Home</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--bg:#070d18;--panel:#0d1928;--line:rgba(157,188,220,.17);--text:#eaf1f8;--muted:#91a3b6;--blue:#77b9e8;--gold:#c8ad76;--green:#80c8a7;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--display:'Manrope',sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,rgba(38,105,145,.2),transparent 34%),var(--bg);color:var(--text);font:15px/1.7 var(--sans)}a{color:inherit}.shell{width:min(1160px,calc(100% - 48px));margin:auto}.top{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font:10px var(--mono);letter-spacing:.1em}.brand{text-decoration:none}.nav{display:flex;gap:25px}.nav a{text-decoration:none;color:var(--muted)}.nav a:hover{color:var(--blue)}.eyebrow{font:10px var(--mono);letter-spacing:.15em;color:var(--gold)}.hero{min-height:610px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px;padding:70px 0}.hero h1{font:800 clamp(52px,8vw,100px)/.98 var(--display);letter-spacing:-.075em;margin:22px 0}.hero h1 em{font-style:normal;color:var(--blue)}.hero p{max-width:570px;color:#b1bfcd;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;padding:13px 18px;border:1px solid var(--blue);text-decoration:none;font:10px var(--mono);letter-spacing:.08em}.btn.primary{background:var(--blue);color:#07111d}.visual{height:390px;position:relative;display:grid;place-items:center;overflow:hidden}.planet{width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#a1d0e5 0,#4e819e 24%,#23445e 53%,#101b2a 76%);box-shadow:0 0 100px #2c719455,inset -35px -22px 50px #020711}.orbit{position:absolute;width:480px;height:175px;border:1px solid #78b9e855;border-radius:50%;transform:rotate(-25deg)}.orbit.two{width:390px;height:280px;transform:rotate(55deg);border-color:#c8ad7633}.sat{position:absolute;top:82px;right:60px;color:var(--gold);font-size:24px;text-shadow:0 0 18px var(--gold)}.star{position:absolute;color:#9cc7e7;font-size:11px}.section{padding:75px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}.section h2{font:600 clamp(32px,5vw,54px)/1.1 var(--display);letter-spacing:-.05em;margin:10px 0}.section-intro{max-width:450px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,#102033,#0b1522);border:1px solid var(--line);padding:24px;min-height:320px;display:flex;flex-direction:column}.card.featured{border-color:#77b9e877;background:linear-gradient(145deg,#132b40,#0b1522)}.card-top{display:flex;justify-content:space-between;gap:10px;color:var(--gold);font:9px var(--mono);letter-spacing:.08em}.difficulty{color:var(--muted)}.glyph{height:70px;display:flex;align-items:center;font-size:38px;color:var(--blue);opacity:.85}.card h3{font:600 21px var(--display);margin:8px 0}.card p{color:var(--muted);font-size:13px;margin:0 0 20px}.card .meta{font:9px var(--mono);letter-spacing:.07em;color:#a8b8c8;margin-top:auto}.card a{display:inline-block;margin-top:18px;color:var(--blue);text-decoration:none;font:10px var(--mono);letter-spacing:.08em}.callout{margin-top:30px;padding:35px;border:1px solid #77b9e855;background:linear-gradient(100deg,#10283a,#0c1724);display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}.callout h3{font:600 clamp(22px,3vw,34px)/1.2 var(--display);margin:10px 0}.callout p{color:var(--muted);max-width:650px}.story{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.story h2{font:600 40px/1.1 var(--display)}.story p{color:var(--muted)}.quote{border-left:1px solid var(--gold);padding:20px 25px;color:#c5d0dc;font:italic 20px/1.5 var(--display)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font:9px var(--mono);display:flex;justify-content:space-between;gap:20px}
-@media(max-width:760px){.shell{width:calc(100% - 34px)}.nav{gap:12px}.nav a{font-size:8px}.hero{grid-template-columns:1fr;padding:55px 0 30px;gap:0}.hero h1{font-size:clamp(50px,14vw,76px)}.visual{height:280px}.planet{width:175px;height:175px}.orbit{width:340px}.grid{grid-template-columns:1fr}.card{min-height:260px}.section{padding:55px 0}.section-head,.story{display:block}.callout{grid-template-columns:1fr;padding:25px}.story h2{font-size:32px}footer{flex-direction:column}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 75% 0%,rgba(38,105,145,.2),transparent 34%),var(--bg);color:var(--text);font:15px/1.7 var(--sans)}
+a{color:inherit}
+.shell{width:min(1160px,calc(100% - 48px));margin:auto}
+.top{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font:10px var(--mono);letter-spacing:.1em}
+.brand{text-decoration:none}
+.nav{display:flex;gap:25px}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--blue)}
+.eyebrow{font:10px var(--mono);letter-spacing:.15em;color:var(--gold)}
+.hero{min-height:610px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px;padding:70px 0}
+.hero h1{font:800 clamp(52px,8vw,100px)/.98 var(--display);letter-spacing:-.075em;margin:22px 0}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{max-width:570px;color:#b1bfcd;font-size:17px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:13px 18px;border:1px solid var(--blue);text-decoration:none;font:10px var(--mono);letter-spacing:.08em}
+.btn.primary{background:var(--blue);color:#07111d}
+.visual{height:390px;position:relative;display:grid;place-items:center;overflow:hidden}
+.planet{width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#a1d0e5 0,#4e819e 24%,#23445e 53%,#101b2a 76%);box-shadow:0 0 100px #2c719455,inset -35px -22px 50px #020711}
+.orbit{position:absolute;width:480px;height:175px;border:1px solid #78b9e855;border-radius:50%;transform:rotate(-25deg)}
+.orbit.two{width:390px;height:280px;transform:rotate(55deg);border-color:#c8ad7633}
+.sat{position:absolute;top:82px;right:60px;color:var(--gold);font-size:24px;text-shadow:0 0 18px var(--gold)}
+.star{position:absolute;color:#9cc7e7;font-size:11px}
+.section{padding:75px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}
+.section h2{font:600 clamp(32px,5vw,54px)/1.1 var(--display);letter-spacing:-.05em;margin:10px 0}
+.section-intro{max-width:450px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:linear-gradient(145deg,#102033,#0b1522);border:1px solid var(--line);padding:24px;min-height:320px;display:flex;flex-direction:column}
+.card.featured{border-color:#77b9e877;background:linear-gradient(145deg,#132b40,#0b1522)}
+.card-top{display:flex;justify-content:space-between;gap:10px;color:var(--gold);font:9px var(--mono);letter-spacing:.08em}
+.difficulty{color:var(--muted)}
+.glyph{height:70px;display:flex;align-items:center;font-size:38px;color:var(--blue);opacity:.85}
+.card h3{font:600 21px var(--display);margin:8px 0}
+.card p{color:var(--muted);font-size:13px;margin:0 0 20px}
+.card .meta{font:9px var(--mono);letter-spacing:.07em;color:#a8b8c8;margin-top:auto}
+.card a{display:inline-block;margin-top:18px;color:var(--blue);text-decoration:none;font:10px var(--mono);letter-spacing:.08em}
+.callout{margin-top:30px;padding:35px;border:1px solid #77b9e855;background:linear-gradient(100deg,#10283a,#0c1724);display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}
+.callout h3{font:600 clamp(22px,3vw,34px)/1.2 var(--display);margin:10px 0}
+.callout p{color:var(--muted);max-width:650px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.story h2{font:600 40px/1.1 var(--display)}
+.story p{color:var(--muted)}
+.quote{border-left:1px solid var(--gold);padding:20px 25px;color:#c5d0dc;font:italic 20px/1.5 var(--display)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font:9px var(--mono);display:flex;justify-content:space-between;gap:20px}
+
+@media(max-width:760px){
+.shell{width:calc(100% - 34px)}
+.nav{gap:12px}
+.nav a{font-size:8px}
+.hero{grid-template-columns:1fr;padding:55px 0 30px;gap:0}
+.hero h1{font-size:clamp(50px,14vw,76px)}
+.visual{height:280px}
+.planet{width:175px;height:175px}
+.orbit{width:340px}
+.grid{grid-template-columns:1fr}
+.card{min-height:260px}
+.section{padding:55px 0}
+.section-head,.story{display:block}
+.callout{grid-template-columns:1fr;padding:25px}
+.story h2{font-size:32px}
+footer{flex-direction:column}
+}
 </style>
 </head>
+
 <body>
-<header class="top shell"><a class="brand" href="#">∿ THE INVISIBLE UNIVERSE</a><nav class="nav"><a href="#about">THE IDEA</a><a href="#missions">MISSIONS</a><a href="first-mission.html">FIRST MISSION ↗</a></nav></header>
+
+<header class="top shell">
+<a class="brand" href="index.html">∿ THE INVISIBLE UNIVERSE</a>
+<nav class="nav">
+<a href="#about">THE IDEA</a>
+<a href="#missions">MISSIONS</a>
+<a href="first-mission.html">FIRST MISSION ↗</a>
+</nav>
+</header>
+
 <main>
+
 <section class="hero shell">
-<div><div class="eyebrow">A PERSONAL SPACE EXPLORATION PROGRAM · EST. 2026</div><h1>EXPLORE<br>BEYOND THE<br><em>VISIBLE.</em></h1><p>Somewhere around us, invisible signals are travelling through space. With one small receiver, a curious mind and a little code, we can begin to discover them.</p><div class="actions"><a class="btn primary" href="#missions">EXPLORE THE MISSIONS ↓</a><a class="btn" href="first-mission.html">YOUR FIRST CHALLENGE ↗</a></div></div>
-<div class="visual" aria-label="Stylised planet and satellite orbit"><div class="orbit"></div><div class="orbit two"></div><div class="planet"></div><span class="sat">✦</span><span class="star" style="top:16%;left:18%">✧</span><span class="star" style="bottom:20%;right:14%">·</span><span class="star" style="top:28%;right:24%">✧</span></div>
-</section>
-<section class="section" id="about"><div class="shell story"><div><div class="eyebrow">A DIFFERENT WAY OF LOOKING UP</div><h2>From looking at the stars to listening to the universe.</h2><p>We once looked at Saturn through a telescope. Now there is another way to explore the sky: listen to the radio waves travelling across it, collect the data and discover what they reveal.</p></div><div class="quote">“The universe is not silent. We are only learning how to listen.”</div></div></section>
-<section class="section" id="missions"><div class="shell"><div class="section-head"><div><div class="eyebrow">CHAPTER 03 — BEYOND THE VISIBLE</div><h2>Six experiments.<br>One little receiver.</h2></div><p class="section-intro">Your RTL-SDR is more than a radio. It is a small instrument for asking big questions. Start with a satellite image, then choose your next experiment.</p></div>
-<div class="grid">
-<article class="card featured"><div class="card-top"><span>MISSION 01</span><span class="difficulty">●●○ INTERMEDIATE</span></div><div class="glyph">◉</div><h3>Catch your first satellite</h3><p>Receive a weather image transmitted from orbit and decode it yourself.</p><div class="meta">RTL-SDR · V-DIPOLE · SATDUMP</div><a href="first-mission.html">OPEN MISSION CONTROL ↗</a></article>
-<article class="card"><div class="card-top"><span>MISSION 02</span><span class="difficulty">●○○ EASY</span></div><div class="glyph">⌁</div><h3>Electromagnetic fingerprint</h3><p>Explore the radio landscape around your home: broadcasts, device noise and signal patterns.</p><div class="meta">SPECTRUM · RF ENVIRONMENT</div><a href="https://www.sdrpp.org/" target="_blank" rel="noopener">EXPLORE SDR++ ↗</a></article>
-<article class="card"><div class="card-top"><span>MISSION 03</span><span class="difficulty">●●○ INTERMEDIATE</span></div><div class="glyph">⟲</div><h3>Measure the Doppler effect</h3><p>Watch a satellite signal shift as it moves across the sky and compare measurements with theory.</p><div class="meta">MOTION · FREQUENCY SHIFT</div><a href="https://www.satnogs.org/" target="_blank" rel="noopener">EXPLORE SATNOGS ↗</a></article>
-<article class="card"><div class="card-top"><span>MISSION 04</span><span class="difficulty">●●○ INTERMEDIATE</span></div><div class="glyph">✳</div><h3>Hunt for meteor echoes</h3><p>Detect brief radio reflections from ionised meteor trails using forward-scatter techniques.</p><div class="meta">METEOR TRAILS · RADIO REFLECTION</div><a href="https://www.rtl-sdr.com/" target="_blank" rel="noopener">EXPLORE RTL-SDR ↗</a></article>
-<article class="card"><div class="card-top"><span>MISSION 05</span><span class="difficulty">●●● ADVANCED</span></div><div class="glyph">☼</div><h3>Listen to the Sun</h3><p>Explore solar radio emission with a purpose-built radio astronomy antenna and receiver chain.</p><div class="meta">SOLAR RADIO · SPECIALIST HARDWARE</div><a href="https://www.radiojove.org/" target="_blank" rel="noopener">EXPLORE RADIO JOVE ↗</a></article>
-<article class="card"><div class="card-top"><span>MISSION 06</span><span class="difficulty">●●● ADVANCED</span></div><div class="glyph">⌘</div><h3>Build your own signal lab</h3><p>Turn raw I/Q samples into scientific measurements with Python, FFTs and spectrograms.</p><div class="meta">PYTHON · DSP · DATA</div><a href="https://numpy.org/" target="_blank" rel="noopener">OPEN PYTHON TOOLBOX ↗</a></article>
+<div>
+<div class="eyebrow">A PERSONAL SPACE EXPLORATION PROGRAM · EST. 2026</div>
+
+<h1>EXPLORE<br>BEYOND THE<br><em>VISIBLE.</em></h1>
+
+<p>Somewhere around us, invisible signals are travelling through space. With one small receiver, a curious mind and a little code, we can begin to discover them.</p>
+
+<div class="actions">
+<a class="btn primary" href="#missions">EXPLORE THE MISSIONS ↓</a>
+<a class="btn" href="first-mission.html">YOUR FIRST CHALLENGE ↗</a>
 </div>
-<div class="callout"><div><div class="eyebrow">YOUR FIRST CHALLENGE</div><h3>Capture a signal that travelled through space before reaching your antenna.</h3><p>Track a pass. Record the transmission. Decode the data. Discover where it came from.</p></div><a class="btn primary" href="first-mission.html">START MISSION 01 ↗</a></div>
-</div></section>
+</div>
+
+<div class="visual" aria-label="Stylised planet and satellite orbit">
+<div class="orbit"></div>
+<div class="orbit two"></div>
+<div class="planet"></div>
+<span class="sat">✦</span>
+<span class="star" style="top:16%;left:18%">✧</span>
+<span class="star" style="bottom:20%;right:14%">·</span>
+<span class="star" style="top:28%;right:24%">✧</span>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="shell story">
+<div>
+<div class="eyebrow">A DIFFERENT WAY OF LOOKING UP</div>
+<h2>From looking at the stars to listening to the universe.</h2>
+<p>We once looked at Saturn through a telescope. Now there is another way to explore the sky: listen to the radio waves travelling across it, collect the data and discover what they reveal.</p>
+</div>
+<div class="quote">“The universe is not silent. We are only learning how to listen.”</div>
+</div>
+</section>
+
+<section class="section" id="missions">
+<div class="shell">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">CHAPTER 03 — BEYOND THE VISIBLE</div>
+<h2>Six experiments.<br>One little receiver.</h2>
+</div>
+<p class="section-intro">Your RTL-SDR is more than a radio. It is a small instrument for asking big questions. Start with a satellite image, then choose your next experiment.</p>
+</div>
+
+<div class="grid">
+
+<article class="card featured">
+<div class="card-top"><span>MISSION 01</span><span class="difficulty">●●○ INTERMEDIATE</span></div>
+<div class="glyph">◉</div>
+<h3>Catch your first satellite</h3>
+<p>Receive a weather image transmitted from orbit and decode it yourself.</p>
+<div class="meta">RTL-SDR · V-DIPOLE · SATDUMP</div>
+<a href="first-mission.html">OPEN MISSION CONTROL ↗</a>
+</article>
+
+<article class="card">
+<div class="card-top"><span>MISSION 02</span><span class="difficulty">●○○ EASY</span></div>
+<div class="glyph">⌁</div>
+<h3>Electromagnetic fingerprint</h3>
+<p>Explore the radio landscape around your home: broadcasts, device noise and signal patterns.</p>
+<div class="meta">SPECTRUM · RF ENVIRONMENT</div>
+<a href="https://www.sdrpp.org/" target="_blank" rel="noopener">EXPLORE SDR++ ↗</a>
+</article>
+
+<article class="card">
+<div class="card-top"><span>MISSION 03</span><span class="difficulty">●●○ INTERMEDIATE</span></div>
+<div class="glyph">⟲</div>
+<h3>Measure the Doppler effect</h3>
+<p>Watch a satellite signal shift as it moves across the sky and compare measurements with theory.</p>
+<div class="meta">MOTION · FREQUENCY SHIFT</div>
+<a href="https://www.satnogs.org/" target="_blank" rel="noopener">EXPLORE SATNOGS ↗</a>
+</article>
+
+<article class="card">
+<div class="card-top"><span>MISSION 04</span><span class="difficulty">●●○ INTERMEDIATE</span></div>
+<div class="glyph">✳</div>
+<h3>Hunt for meteor echoes</h3>
+<p>Detect brief radio reflections from ionised meteor trails using forward-scatter techniques.</p>
+<div class="meta">METEOR TRAILS · RADIO REFLECTION</div>
+<a href="https://www.rtl-sdr.com/" target="_blank" rel="noopener">EXPLORE RTL-SDR ↗</a>
+</article>
+
+<article class="card">
+<div class="card-top"><span>MISSION 05</span><span class="difficulty">●●● ADVANCED</span></div>
+<div class="glyph">☼</div>
+<h3>Listen to the Sun</h3>
+<p>Explore solar radio emission with a purpose-built radio astronomy antenna and receiver chain.</p>
+<div class="meta">SOLAR RADIO · SPECIALIST HARDWARE</div>
+<a href="https://www.radiojove.org/" target="_blank" rel="noopener">EXPLORE RADIO JOVE ↗</a>
+</article>
+
+<article class="card">
+<div class="card-top"><span>MISSION 06</span><span class="difficulty">●●● ADVANCED</span></div>
+<div class="glyph">⌘</div>
+<h3>Build your own signal lab</h3>
+<p>Turn raw I/Q samples into scientific measurements with Python, FFTs and spectrograms.</p>
+<div class="meta">PYTHON · DSP · DATA</div>
+<a href="https://numpy.org/" target="_blank" rel="noopener">OPEN PYTHON TOOLBOX ↗</a>
+</article>
+
+</div>
+
+<div class="callout">
+<div>
+<div class="eyebrow">YOUR FIRST CHALLENGE</div>
+<h3>Capture a signal that travelled through space before reaching your antenna.</h3>
+<p>Track a pass. Record the transmission. Decode the data. Discover where it came from.</p>
+</div>
+<a class="btn primary" href="first-mission.html">START MISSION 01 ↗</a>
+</div>
+
+</div>
+</section>
+
 </main>
-<footer class="shell"><span>THE INVISIBLE UNIVERSE · PERSONAL SPACE EXPLORATION PROGRAM</span><span>EVERY SIGNAL HAS A STORY.</span><span>13.07.2013 — AND BEYOND</span></footer>
-</body></html>
+
+<footer class="shell">
+<span>THE INVISIBLE UNIVERSE · PERSONAL SPACE EXPLORATION PROGRAM</span>
+<span>EVERY SIGNAL HAS A STORY.</span>
+<span>13.07.2013 — AND BEYOND</span>
+</footer>
+
+</body>
+</html>
